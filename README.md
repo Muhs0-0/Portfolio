@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# Muhsin Hassan — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal site of Muhsin Hassan: co-founder and CEO of QAF and CTO of Ubora AI, Amaan Solution and COVA Connect.
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript, Vite, Tailwind CSS v4 and React Router. Deployed on Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Pages
 
-## React Compiler
+| Route        | What's on it                                           |
+| ------------ | ------------------------------------------------------ |
+| `/`          | Intro, companies, selected client work, services       |
+| `/ventures`  | The four companies and my role at each                 |
+| `/projects`  | Client websites and platforms, with live links         |
+| `/about`     | Bio, roles, how I work, skills                          |
+| `/contact`   | Email and social links                                  |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing content
 
-## Expanding the Oxlint configuration
+Almost everything lives in plain data files, so most updates don't touch components:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- `src/config/site.ts`: name, headline, email and social links
+- `src/data/ventures.ts`: companies, roles, status and links
+- `src/data/work.ts`: client projects. Copy an entry to add one; `featured: true` shows it on the home page (first 4). Screenshots are optional.
+- `src/data/skills.ts`, `src/data/improving.ts`, `src/data/services.ts`
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Images live in `public/`: the portrait (`me.webp`), company logos (`logos/`), project screenshots (`work/`, 1200×750) and the social preview card (`og-image.jpg`, 1200×630). Original, full-size images are kept in `src/assets/` and aren't shipped.
+
+## Development
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check and build to dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`vercel.json` rewrites every path to `index.html`, so routes like `/projects` work on refresh.

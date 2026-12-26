@@ -6,31 +6,26 @@ export interface SkillCategory {
 export const skillCategories: SkillCategory[] = [
   {
     title: "Languages",
-    items: ["Python", "JavaScript", "TypeScript"],
+    items: ["JavaScript", "Python", "TypeScript"],
   },
   {
-    title: "Frontend",
-    items: ["React", "React Native", "Expo", "Vite", "Tailwind CSS"],
+    title: "Frontend & mobile",
+    items: ["React", "Next.js", "React Native", "Expo", "Tailwind CSS"],
   },
   {
-    title: "Backend",
-    items: ["Node.js", "Express", "FastAPI", "REST APIs"],
-  },
-  {
-    title: "Databases",
-    items: ["Firebase / Firestore", "MongoDB", "PostgreSQL", "Prisma"],
+    title: "Backend & data",
+    items: ["Supabase", "Firebase", "Node.js", "MongoDB", "PostgreSQL", "REST APIs"],
   },
   {
     title: "AI",
-    items: [
-      "AI API integration",
-      "LLM applications",
-      "AI-powered automation",
-      "AI-assisted development",
-    ],
+    items: ["AI-integrated systems", "LLM API integration", "Chat assistants & agents", "AI automation"],
+  },
+  {
+    title: "Shipping",
+    items: ["App Store", "Google Play", "Vercel", "Railway"],
   },
   {
     title: "Tools",
-    items: ["Git", "GitHub", "Vercel", "Railway"],
+    items: ["Git", "GitHub", "Postman"],
   },
 ];
